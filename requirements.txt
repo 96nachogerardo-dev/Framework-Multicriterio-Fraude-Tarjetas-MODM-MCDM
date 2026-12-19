@@ -1,0 +1,13 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+xgboost>=2.0
+lightgbm>=4.0
+shap>=0.45
+pyyaml>=6.0
+pytest>=8.0
+# deep learning models (MLP, FT-Transformer, TabNet)
+torch>=2.2
+pytorch-tabnet>=4.1
+rtdl_revisiting_models>=0.0.2

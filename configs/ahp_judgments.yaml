@@ -1,0 +1,19 @@
+# AHP pairwise judgments (Saaty 1-9 scale) for the four criteria, in the order of
+# search_space.yaml -> selection.criteria:
+#   recall_at_k, fpr_at_r50, latency_p95_ms, shap_stability
+#
+# The thesis plans to elicit these judgments from at least three fraud prevention specialists
+# and combine them with the element-wise geometric mean. Until then, the matrix below is an
+# AUTHOR ASSUMPTION (declared as such) and is subject to the same sensitivity analysis.
+# Only the upper triangle is needed; the lower triangle is filled with reciprocals.
+
+source: author_assumption
+experts:
+  - name: author
+    upper:                       # a_12, a_13, a_14, a_23, a_24, a_34
+      recall_vs_fpr: 2
+      recall_vs_latency: 5
+      recall_vs_shap: 4
+      fpr_vs_latency: 3
+      fpr_vs_shap: 2
+      latency_vs_shap: 0.5

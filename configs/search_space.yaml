@@ -1,0 +1,84 @@
+# Configuration space of the framework (thesis, Chapter III, Tables "Factores" and "Hiperparámetros").
+# 7 algorithms x 2 imbalance treatments x 12 hyperparameter settings = 168 configurations per dataset.
+# Ranges are preliminary and may be adjusted ONLY in the pilot run, using training data.
+
+seed: 2026                 # seed used to sample the hyperparameter settings
+n_settings: 12             # settings per algorithm and imbalance treatment
+imbalance: [none, class_weight]
+
+algorithms:
+  logreg:                  # baseline; full grid (2 x 6 = 12)
+    family: linear
+    grid:
+      penalty: [l1, l2]
+      C: [0.001, 0.01, 0.1, 1, 10, 100]
+
+  random_forest:
+    family: trees
+    grid:                  # 3 x 3 x 2 = 18 combinations; 12 are sampled
+      max_depth: [10, 20, null]
+      min_samples_leaf: [1, 5, 20]
+      max_features: [sqrt, 0.3]
+
+  xgboost:
+    family: trees
+    space:
+      learning_rate: {low: 0.03, high: 0.2, log: true}
+      max_depth: {low: 4, high: 10, type: int}
+      subsample: {low: 0.6, high: 1.0}
+      colsample_bytree: {low: 0.6, high: 1.0}
+      reg_lambda: {low: 1.0, high: 10.0, log: true}
+
+  lightgbm:
+    family: trees
+    space:
+      learning_rate: {low: 0.03, high: 0.2, log: true}
+      num_leaves: {low: 31, high: 255, type: int}
+      min_child_samples: {low: 20, high: 200, type: int}
+      colsample_bytree: {low: 0.6, high: 1.0}
+
+  mlp:
+    family: deep_learning
+    space:
+      n_layers: {low: 2, high: 4, type: int}
+      units: {low: 128, high: 512, type: int, step: 64}
+      dropout: {low: 0.0, high: 0.5}
+      lr: {low: 0.0001, high: 0.003, log: true}
+
+  tabnet:
+    family: deep_learning
+    space:
+      n_d: {low: 16, high: 64, type: int, step: 8}
+      n_steps: {low: 3, high: 6, type: int}
+      gamma: {low: 1.0, high: 2.0}
+      lr: {low: 0.001, high: 0.02, log: true}
+
+  ft_transformer:
+    family: deep_learning
+    space:
+      n_blocks: {low: 2, high: 4, type: int}
+      d_block: {low: 64, high: 192, type: int, step: 32}
+      dropout: {low: 0.0, high: 0.3}
+      lr: {low: 0.00003, high: 0.001, log: true}
+
+evaluation:
+  k: 0.01                  # review capacity of reference (1 % of transactions)
+  k_sensitivity: [0.005, 0.02, 0.05]
+  recall_for_fpr: 0.5      # FPR@R50
+  latency_max_ms: 100      # U9, p95, one transaction at a time
+  latency_n: 1000
+  seeds: [11, 22, 33, 44, 55]
+  shap_top: 10
+  shap_sample: 2000
+  n_windows: 10
+
+selection:
+  criteria:                # order used by AHP and TOPSIS
+    - {name: recall_at_k, type: benefit}
+    - {name: fpr_at_r50, type: cost}
+    - {name: latency_p95_ms, type: cost}
+    - {name: shap_stability, type: benefit}
+  consistency_max: 0.10    # U7
+  sensitivity_draws: 2000
+  sensitivity_delta: 0.20
+  robust_share_min: 0.80   # U8

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or protocol, please cite it as below."
+title: "Framework multicriterio para detectar fraude en compras no presenciales con tarjeta mediante aprendizaje automático bajo capacidad limitada de alertas"
+authors:
+  - family-names: "Ignacio Villacorta"
+    given-names: "Gerardo Jesús"
+    affiliation: "Universidad Nacional Mayor de San Marcos"
+version: 0.1.0
+date-released: 2026-12-18
+license: MIT
+type: software
+keywords: [fraud detection, multi-criteria decision making, AHP, TOPSIS, Pareto front, recall@k]
